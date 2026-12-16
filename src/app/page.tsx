@@ -3,351 +3,456 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Github,
-  ArrowUpRight,
   Terminal,
-  Layers,
   ShieldCheck,
-  Database,
-  FileCode2,
+  FileSpreadsheet,
   Cloud,
-  Container,
   GitFork,
   Star,
-  Workflow,
-  CheckCircle2,
+  Check,
+  Braces,
+  Container,
+  ArrowRight,
 } from "lucide-react";
-import { FlowDiagram, ArchitectureDiagram } from "@/components/diagrams";
 import { DeveloperTabs } from "@/components/code";
-import { IntegrationCard } from "@/components/integrations";
 import { demo, integrations, repo, origin } from "@/lib/product";
-import { github, type RepoMetadata, type Release } from "@/lib/github";
+import { github, type RepoMetadata } from "@/lib/github";
 import { highlight } from "@/lib/highlight";
+import "./home.css";
+
 export const metadata = { alternates: { canonical: origin } };
-const features = [
-  {
-    icon: Database,
-    title: "Extract",
-    copy: "Stream SQLite query results as Arrow record batches without loading the entire dataset into one table.",
-  },
-  {
-    icon: Layers,
-    title: "Transform",
-    copy: "Select and rename columns with explicit, typed configuration.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Validate",
-    copy: "Check schema consistency and enforce non-null required columns before publication.",
-  },
-  {
-    icon: FileCode2,
-    title: "Deliver",
-    copy: "Stage CSV data and publish the output only after successful execution.",
-  },
-];
+
+function PipelineVisual() {
+  return (
+    <figure
+      className="db-blueprint"
+      aria-label="Example pipeline from a SQLite database through DataBridge to a CSV file."
+    >
+      <div className="db-blueprint-top">
+        <span>
+          <i /> Pipeline architecture
+        </span>
+        <code>customers.yaml</code>
+      </div>
+      <div className="db-flow-lanes">
+        <span>Source</span>
+        <span>Execution engine</span>
+        <span>Destination</span>
+      </div>
+      <div className="db-flow">
+        <div className="db-flow-endpoint">
+          <div className="db-endpoint-icon">
+            <Image
+              src="/integrations/sqlite.svg"
+              width={38}
+              height={38}
+              alt=""
+            />
+          </div>
+          <strong>SQLite</strong>
+          <small>SQL query</small>
+        </div>
+        <div className="db-flow-wire">
+          <i />
+        </div>
+        <div className="db-engine">
+          <div className="db-engine-head">
+            <Image src="/brand/logo.png" alt="" width={29} height={29} />
+            <strong>DataBridge</strong>
+          </div>
+          <div className="db-engine-stack">
+            <div>
+              <span>
+                <Braces size={16} /> Transform
+              </span>
+              <code>rename</code>
+            </div>
+            <div>
+              <span>
+                <ShieldCheck size={16} /> Validate
+              </span>
+              <code>required</code>
+            </div>
+          </div>
+          <div className="db-engine-foot">
+            <i /> Arrow record batches
+          </div>
+        </div>
+        <div className="db-flow-wire">
+          <i />
+        </div>
+        <div className="db-flow-endpoint">
+          <div className="db-endpoint-icon">
+            <FileSpreadsheet size={37} strokeWidth={1.5} />
+          </div>
+          <strong>CSV</strong>
+          <small>File output</small>
+        </div>
+      </div>
+      <div className="db-blueprint-bottom">
+        <div>
+          <span>Input schema</span>
+          <code>
+            id <b>int64</b>
+          </code>
+          <code>
+            name <b>string</b>
+          </code>
+        </div>
+        <div className="db-schema-arrow">
+          <ArrowRight size={21} />
+        </div>
+        <div>
+          <span>Output schema</span>
+          <code>
+            customer_id <b>int64</b>
+          </code>
+          <code>
+            name <b>string</b>
+          </code>
+        </div>
+        <div className="db-validation">
+          <ShieldCheck size={19} />
+          <span>Required columns checked before write</span>
+        </div>
+      </div>
+      <figcaption>Illustrative pipeline · SQLite to CSV</figcaption>
+    </figure>
+  );
+}
+
 export default async function Home() {
-  const [examples, info, release] = await Promise.all([
+  const [examples, info] = await Promise.all([
     Promise.all(
       demo.map(async (e) => ({ ...e, html: await highlight(e.code, e.lang) })),
     ),
     github<RepoMetadata>(),
-    github<Release>("/releases/latest"),
   ]);
   return (
-    <>
-      <section className="hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="live-dot" /> OPEN-SOURCE DATA INFRASTRUCTURE
-            </div>
+    <div className="db-home">
+      <section className="db-hero">
+        <div className="shell db-hero-inner">
+          <div className="db-hero-copy">
+            <p className="db-overline">
+              <span /> Open-source data integration
+            </p>
             <h1>
-              Your data.
+              Data pipelines.
               <br />
-              Your pipelines.
-              <br />
-              <span>Your infrastructure.</span>
+              <em>Built as code.</em>
             </h1>
-            <p>
-              Build, transform and execute data pipelines with a lightweight,
-              programmable data integration engine.
+            <p className="db-lead">
+              Move, transform and validate data with a Python-native engine.
+              Build reproducible pipelines that run on your infrastructure.
             </p>
             <div className="actions">
               <DocsLink href="/docs/" className="btn primary">
                 Get started
               </DocsLink>
               <a href={repo} className="btn secondary">
-                <Github size={19} /> View on GitHub
+                <Github size={19} /> GitHub
               </a>
             </div>
-            <div className="hero-meta">
-              <span>Apache-2.0</span>
-              <span>Python 3.12</span>
-              <span>Early development</span>
+            <div className="db-hero-note">
+              Apache 2.0 license <span /> Early development
             </div>
           </div>
-          <FlowDiagram />
+          <PipelineVisual />
         </div>
-      </section>
-      <section className="tech-strip">
-        <div className="shell tech-inner">
-          <p>Built for the modern data stack.</p>
-          <div>
-            <span>
-              <Image
-                className="tech-logo"
-                src="/integrations/python.svg"
-                width={22}
-                height={22}
-                alt=""
-              />
-              Python
-            </span>
-            <span>
-              <Image
-                className="tech-logo"
-                src="/integrations/apachearrow.svg"
-                width={22}
-                height={22}
-                alt=""
-              />
-              Apache Arrow
-            </span>
-            <span>
-              <Image
-                className="tech-logo"
-                src="/integrations/sqlite.svg"
-                width={22}
-                height={22}
-                alt=""
-              />
-              SQLite
-            </span>
-            <span>
-              <Image
-                className="tech-logo"
-                src="/integrations/docker.svg"
-                width={22}
-                height={22}
-                alt=""
-              />
-              Docker
-            </span>
-          </div>
-        </div>
-      </section>
-      <section className="section shell" id="capabilities">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">THE ENGINE</div>
-            <h2>
-              One engine.
-              <br />
-              Multiple data workflows.
-            </h2>
-          </div>
+        <div className="shell db-stack">
           <p>
-            Declarative configuration, predictable execution and explicit data
-            quality, with the data layer under your control.
+            Built on proven <br />
+            open-source technology
           </p>
+          <div className="db-stack-logos">
+            {[
+              ["python", "Python"],
+              ["apachearrow", "Apache Arrow"],
+              ["sqlite", "SQLite"],
+              ["docker", "Docker"],
+            ].map(([slug, name]) => (
+              <div key={slug}>
+                <Image
+                  src={`/integrations/${slug}.svg`}
+                  width={31}
+                  height={31}
+                  alt=""
+                />
+                <span>{name}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="feature-grid">
-          {features.map((f) => (
-            <article key={f.title}>
-              <f.icon size={24} />
-              <h3>{f.title}</h3>
-              <p>{f.copy}</p>
-            </article>
-          ))}
-        </div>
-        <Link className="text-link" href="/product">
-          Explore the engine <ArrowUpRight size={15} />
-        </Link>
       </section>
-      <section className="section dark-panel">
-        <div className="shell developer-grid">
-          <div>
-            <div className="eyebrow">DEVELOPER EXPERIENCE</div>
-            <h2>Built for engineers who work with data.</h2>
+
+      <section className="db-capabilities" id="capabilities">
+        <div className="shell">
+          <div className="db-section-heading">
+            <div>
+              <p className="db-kicker">The DataBridge engine</p>
+              <h2>
+                Make data movement
+                <br />
+                part of your codebase.
+              </h2>
+            </div>
             <p>
-              Describe your pipeline in YAML. Validate it from the terminal, or
-              integrate execution into your Python code.
+              Define the entire path from source to destination in one
+              configuration. Each stage has a clear responsibility, so pipelines
+              are easier to understand, test and maintain.
             </p>
-            <ul className="check-list">
+          </div>
+          <div className="db-cap-layout">
+            <article className="db-cap-main">
+              <div className="db-batch-art" aria-hidden="true">
+                <div className="db-batch-table db-batch-back">
+                  <div />
+                  <div />
+                  <div />
+                  <div />
+                </div>
+                <div className="db-batch-table db-batch-mid">
+                  <div />
+                  <div />
+                  <div />
+                  <div />
+                </div>
+                <div className="db-batch-table db-batch-front">
+                  <div />
+                  <div />
+                  <div />
+                  <div />
+                </div>
+                <div className="db-batch-caption">
+                  <span /> Arrow record batches
+                </div>
+              </div>
+              <div className="db-cap-main-copy">
+                <h3>Stream data in batches.</h3>
+                <p>
+                  Apache Arrow is the common data format across execution
+                  stages. Process SQLite query results in configurable batches
+                  instead of building a single in-memory table.
+                </p>
+                <Link className="db-inline-link" href="/architecture">
+                  Explore the architecture <ArrowRight size={17} />
+                </Link>
+              </div>
+            </article>
+            <div className="db-cap-list">
+              <article>
+                <div className="db-cap-icon">
+                  <Braces size={24} />
+                </div>
+                <div>
+                  <h3>Transform with intent.</h3>
+                  <p>
+                    Project and rename columns using explicit pipeline
+                    configuration.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <div className="db-cap-icon">
+                  <ShieldCheck size={24} />
+                </div>
+                <div>
+                  <h3>Validate before delivery.</h3>
+                  <p>
+                    Enforce required non-null columns and schema consistency
+                    before publishing results.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <div className="db-cap-icon">
+                  <FileSpreadsheet size={24} />
+                </div>
+                <div>
+                  <h3>Publish with confidence.</h3>
+                  <p>
+                    Stage CSV output and publish it atomically only after
+                    successful execution.
+                  </p>
+                </div>
+              </article>
+              <Link className="db-inline-link" href="/product">
+                Explore the engine <ArrowRight size={17} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="db-developer">
+        <div className="shell db-dev-layout">
+          <div className="db-dev-copy">
+            <p className="db-kicker">Developer experience</p>
+            <h2>
+              From configuration
+              <br />
+              to execution.
+            </h2>
+            <p>
+              Keep pipeline definitions in version control. Validate and execute
+              them from a terminal or call the same engine directly from Python.
+            </p>
+            <ul>
               <li>
-                <CheckCircle2 /> Versioned YAML configurations
+                <Check size={19} /> Declarative YAML definitions
               </li>
               <li>
-                <CheckCircle2 /> CLI validation and execution
+                <Check size={19} /> CLI validation and execution
               </li>
               <li>
-                <CheckCircle2 /> Reusable Python Pipeline interface
+                <Check size={19} /> Reusable Python Pipeline interface
               </li>
             </ul>
-            <DocsLink className="text-link" href="/docs/">
-              Read the documentation <ArrowUpRight size={15} />
+            <DocsLink href="/docs/" className="btn secondary">
+              Read the documentation
             </DocsLink>
           </div>
           <DeveloperTabs examples={examples} />
         </div>
       </section>
-      <section className="section shell">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">ARCHITECTURE</div>
-            <h2>
-              Engineered from
-              <br />
-              the data layer up.
-            </h2>
-          </div>
-          <p>
-            Arrow record batches connect the pipeline stages. The runner keeps
-            extraction, transformation, quality checks and delivery separate.
-          </p>
-        </div>
-        <ArchitectureDiagram />
-        <Link className="text-link" href="/architecture">
-          Explore the architecture <ArrowUpRight size={15} />
-        </Link>
-      </section>
-      <section className="section dark-panel">
+
+      <section className="db-connectivity">
         <div className="shell">
-          <div className="section-heading">
+          <div className="db-section-heading">
             <div>
-              <div className="eyebrow">CONNECTIVITY</div>
-              <h2>
-                Connect to the systems
-                <br />
-                you already use.
-              </h2>
+              <p className="db-kicker">Connectors</p>
+              <h2>Connect your data.</h2>
             </div>
             <Link className="btn secondary" href="/integrations">
               Browse integrations
             </Link>
           </div>
-          <div className="integration-grid">
+          <div className="db-connector-grid">
             {integrations.map((item) => (
-              <IntegrationCard item={item} key={item.slug} />
+              <Link
+                key={item.slug}
+                href={`/integrations/${item.slug}`}
+                className="db-connector"
+              >
+                <div className="db-connector-top">
+                  {item.slug === "csv" ? (
+                    <FileSpreadsheet size={34} strokeWidth={1.5} />
+                  ) : (
+                    <Image
+                      src={`/integrations/${item.slug}.svg`}
+                      width={34}
+                      height={34}
+                      alt=""
+                    />
+                  )}
+                  <span>{item.direction}</span>
+                </div>
+                <h3>{item.name}</h3>
+                <p>
+                  {item.slug === "clickhouse"
+                    ? "Experimental Arrow streaming source."
+                    : item.slug === "sqlite"
+                      ? "Extract query results as Arrow batches."
+                      : "Atomically publish batch output to files."}
+                </p>
+                <div className="db-connector-bottom">
+                  <span
+                    className={
+                      item.status === "Available" ? "db-available" : ""
+                    }
+                  >
+                    {item.status}
+                  </span>
+                  <ArrowRight size={19} />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-      <section className="section shell">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">DEPLOYMENT</div>
-            <h2>Run DataBridge your way.</h2>
+
+      <section className="db-deployment">
+        <div className="shell">
+          <div className="db-section-heading">
+            <div>
+              <p className="db-kicker">Deployment</p>
+              <h2>
+                Your infrastructure.
+                <br />
+                Your execution.
+              </h2>
+            </div>
+            <p>
+              Start with the open-source engine today. A managed DataBridge
+              experience is on the roadmap.
+            </p>
           </div>
-          <p>
-            Start with the open-source engine. Keep execution in your own
-            environment.
-          </p>
-        </div>
-        <div className="deployment-grid">
-          <article>
-            <Terminal size={26} />
-            <span className="status available">Available</span>
-            <h3>DataBridge OSS</h3>
-            <p>
-              Source-based installation for Python developers. Run local
-              pipelines with no mandatory control plane.
-            </p>
-            <DocsLink className="text-link" href="/docs/">
-              Get started <ArrowUpRight size={15} />
-            </DocsLink>
-          </article>
-          <article>
-            <Container size={26} />
-            <span className="status available">Development</span>
-            <h3>Self-hosted</h3>
-            <p>
-              Build and run the development environment using Docker Compose,
-              with dependencies in an isolated container.
-            </p>
-            <DocsLink
-              className="text-link"
-              href="/docs/development/deployment/"
-            >
-              Installation <ArrowUpRight size={15} />
-            </DocsLink>
-          </article>
-          <article>
-            <Cloud size={26} />
-            <span className="status">Planned</span>
-            <h3>DataBridge Cloud</h3>
-            <p>
-              A future managed execution platform with scheduling, centralized
-              monitoring and team workspaces.
-            </p>
-            <Link className="text-link" href="/cloud">
-              Cloud roadmap <ArrowUpRight size={15} />
-            </Link>
-          </article>
+          <div className="db-deploy-grid">
+            <article className="db-oss">
+              <div className="db-deployment-icon">
+                <Terminal size={30} strokeWidth={1.5} />
+                <span>Available today</span>
+              </div>
+              <h3>DataBridge OSS</h3>
+              <p>
+                Run pipelines in your own Python environment without a mandatory
+                control plane.
+              </p>
+              <div className="db-deploy-detail">
+                <Container size={20} /> Docker-based development environment
+              </div>
+              <DocsLink className="btn primary" href="/docs/">
+                Get started
+              </DocsLink>
+            </article>
+            <article className="db-cloud">
+              <div className="db-deployment-icon">
+                <Cloud size={32} strokeWidth={1.5} />
+                <span>Planned</span>
+              </div>
+              <h3>DataBridge Cloud</h3>
+              <p>
+                A future managed platform for pipeline scheduling, monitoring
+                and team workspaces.
+              </p>
+              <Link className="btn secondary" href="/cloud">
+                View cloud roadmap
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
-      <section className="section community-section">
-        <div className="shell community-grid">
+
+      <section className="db-community">
+        <div className="shell db-community-inner">
           <div>
-            <div className="eyebrow">OPEN SOURCE</div>
-            <h2>
-              Open infrastructure.
-              <br />
-              Built in the open.
-            </h2>
+            <p className="db-kicker">Open source</p>
+            <h2>Build with us.</h2>
             <p>
-              Apache-2.0 licensed. Explore the implementation, report issues and
-              help build a more composable data engine.
+              Inspect the implementation, propose new connectors and help shape
+              the DataBridge engine. Open source under Apache-2.0.
             </p>
-            <div className="actions">
-              <a className="btn secondary" href={repo}>
-                <Github size={18} /> Star on GitHub
-              </a>
-              <Link className="text-link" href="/community">
-                Contribute <ArrowUpRight size={15} />
-              </Link>
-            </div>
           </div>
-          <div className="repo-panel">
-            <div className="repo-title">
-              <Github size={22} />
-              <div>
-                databridge-labs / <b>databridge</b>
-                <small>Open-source data integration engine</small>
-              </div>
-            </div>
+          <div className="db-community-actions">
+            <a className="btn secondary" href={repo}>
+              <Github size={19} /> View on GitHub
+            </a>
+            <Link className="btn secondary" href="/community">
+              Contribute
+            </Link>
             {info && (
-              <div className="repo-stats">
+              <div className="db-community-stats">
                 <span>
-                  <Star size={18} />
-                  {info.stargazers_count} stars
+                  <Star size={16} /> {info.stargazers_count} stars
                 </span>
                 <span>
-                  <GitFork size={18} />
-                  {info.forks_count} forks
-                </span>
-                <span>
-                  <Workflow size={18} />
-                  {info.open_issues_count} issues / PRs
+                  <GitFork size={16} /> {info.forks_count} forks
                 </span>
               </div>
             )}
-            <div className="repo-bottom">
-              <span>Apache-2.0</span>
-              <span>{release ? release.tag_name : "Development on main"}</span>
-            </div>
           </div>
         </div>
       </section>
-      <section className="shell final-cta">
-        <div>
-          <h2>Build your next data pipeline.</h2>
-          <p>Explore the engine, read the docs, or contribute to DataBridge.</p>
-        </div>
-        <DocsLink href="/docs/" className="btn primary">
-          Get started
-        </DocsLink>
-      </section>
-    </>
+    </div>
   );
 }

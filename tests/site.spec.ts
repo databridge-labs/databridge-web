@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("homepage navigation and example tabs", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Your pipelines.",
+    "Built as code.",
   );
   await page.getByRole("button", { name: "Product", exact: true }).click();
   await expect(
