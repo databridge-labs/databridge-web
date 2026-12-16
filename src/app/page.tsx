@@ -133,9 +133,6 @@ export default async function Home() {
       <section className="db-hero">
         <div className="shell db-hero-inner">
           <div className="db-hero-copy">
-            <p className="db-overline">
-              <span /> Open-source data integration
-            </p>
             <h1>
               Data pipelines.
               <br />

@@ -16,9 +16,14 @@
 .db-home h3 {
   letter-spacing: -0.035em;
 }
+body:has(.db-home) .header {
+  border-bottom-color: transparent;
+}
 .db-hero {
   background:
-    radial-gradient(ellipse at 84% 27%, #193a75 0%, transparent 48%), #1c1c1c;
+    linear-gradient(to bottom, var(--background), transparent 160px),
+    radial-gradient(ellipse at 84% 27%, #193a75 0%, transparent 48%),
+    var(--background);
   overflow: hidden;
 }
 .db-hero-inner {
@@ -28,24 +33,12 @@
   gap: clamp(25px, 4.2vw, 66px);
   padding-block: clamp(66px, 7.5vw, 110px) 72px;
 }
-.db-overline,
 .db-kicker {
   color: #80b7ff;
   font-size: 13px;
   font-weight: 550;
   letter-spacing: 0.025em;
   margin-bottom: 20px;
-}
-.db-overline {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.db-overline > span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #60a5fa;
 }
 .db-hero h1 {
   font-size: clamp(43px, 5.45vw, 82px);
