@@ -2,9 +2,8 @@
 import { DocsLink } from "@/components/docs-link";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, X, Github, Star } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Brand } from "./brand";
-import { repo } from "@/lib/product";
 const groups = [
   {
     label: "Product",
@@ -26,7 +25,7 @@ const groups = [
     ],
   },
 ];
-export default function Navigation({ stars }: { stars?: number }) {
+export default function Navigation() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -106,19 +105,6 @@ export default function Navigation({ stars }: { stars?: number }) {
           </DocsLink>
         </nav>
         <div className="nav-actions">
-          <a
-            href={repo}
-            className="github-link"
-            aria-label="DataBridge source on GitHub"
-          >
-            <Github size={19} />
-            {stars !== undefined && (
-              <span className="star-count">
-                <Star size={13} />
-                {stars}
-              </span>
-            )}
-          </a>
           <DocsLink className="btn primary small" href="/docs/">
             Get started
           </DocsLink>

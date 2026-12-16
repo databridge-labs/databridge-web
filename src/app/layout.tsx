@@ -3,7 +3,6 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Navigation from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { github, type RepoMetadata } from "@/lib/github";
 import { origin } from "@/lib/product";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -22,19 +21,18 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const info = await github<RepoMetadata>();
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Navigation stars={info?.stargazers_count} />
+        <Navigation />
         <main id="main">{children}</main>
         <Footer />
       </body>
