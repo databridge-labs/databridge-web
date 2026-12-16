@@ -1,3 +1,4 @@
+import { DocsLink } from "@/components/docs-link";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -72,9 +73,9 @@ export default async function Home() {
               programmable data integration engine.
             </p>
             <div className="actions">
-              <Link href="/docs/getting-started" className="btn primary">
+              <DocsLink href="/docs/" className="btn primary">
                 Get started
-              </Link>
+              </DocsLink>
               <a href={repo} className="btn secondary">
                 <Github size={19} /> View on GitHub
               </a>
@@ -183,9 +184,9 @@ export default async function Home() {
                 <CheckCircle2 /> Reusable Python Pipeline interface
               </li>
             </ul>
-            <Link className="text-link" href="/docs/getting-started">
+            <DocsLink className="text-link" href="/docs/">
               Read the documentation <ArrowUpRight size={15} />
-            </Link>
+            </DocsLink>
           </div>
           <DeveloperTabs examples={examples} />
         </div>
@@ -252,9 +253,9 @@ export default async function Home() {
               Source-based installation for Python developers. Run local
               pipelines with no mandatory control plane.
             </p>
-            <Link className="text-link" href="/docs/getting-started">
+            <DocsLink className="text-link" href="/docs/">
               Get started <ArrowUpRight size={15} />
-            </Link>
+            </DocsLink>
           </article>
           <article>
             <Container size={26} />
@@ -264,9 +265,12 @@ export default async function Home() {
               Build and run the development environment using Docker Compose,
               with dependencies in an isolated container.
             </p>
-            <Link className="text-link" href="/docs/installation">
+            <DocsLink
+              className="text-link"
+              href="/docs/development/deployment/"
+            >
               Installation <ArrowUpRight size={15} />
-            </Link>
+            </DocsLink>
           </article>
           <article>
             <Cloud size={26} />
@@ -340,9 +344,9 @@ export default async function Home() {
           <h2>Build your next data pipeline.</h2>
           <p>Explore the engine, read the docs, or contribute to DataBridge.</p>
         </div>
-        <Link href="/docs/getting-started" className="btn primary">
+        <DocsLink href="/docs/" className="btn primary">
           Get started
-        </Link>
+        </DocsLink>
       </section>
     </>
   );

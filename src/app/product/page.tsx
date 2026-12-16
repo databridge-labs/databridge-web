@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { DocsLink } from "@/components/docs-link";
 import { Page } from "@/components/page";
 import { ArchitectureDiagram } from "@/components/diagrams";
 export const metadata = {
@@ -31,7 +31,7 @@ export default function Product() {
           The engine is in early development. Scheduling, console and additional
           connectors are future work.
         </p>
-        <Link href="/docs/getting-started">Get started</Link>
+        <DocsLink href="/docs/">Get started</DocsLink>
       </div>
     </Page>
   );

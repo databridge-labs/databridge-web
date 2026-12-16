@@ -1,3 +1,4 @@
+import { DocsLink } from "@/components/docs-link";
 import Link from "next/link";
 import { Github } from "lucide-react";
 import { Brand } from "./brand";
@@ -12,10 +13,10 @@ const columns = [
   ],
   [
     "Developers",
-    ["Documentation", "/docs"],
-    ["Getting started", "/docs/getting-started"],
+    ["Documentation", "/docs/"],
+    ["Project overview", "/docs/project/overview/"],
     ["Source code", repo],
-    ["Technical references", docsRepo],
+    ["Documentation source", docsRepo],
   ],
   [
     "Resources",
@@ -49,7 +50,11 @@ export function Footer() {
               <h3>{title}</h3>
               {links.map((l) => {
                 const [label, href] = l as string[];
-                return (
+                return href.startsWith("/docs/") ? (
+                  <DocsLink key={href} href={href}>
+                    {label}
+                  </DocsLink>
+                ) : (
                   <Link key={href} href={href}>
                     {label}
                   </Link>

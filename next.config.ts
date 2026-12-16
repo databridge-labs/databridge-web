@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
 
 const config: NextConfig = {
   // Keep standard Next.js output for Vercel and local production builds.
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
-  pageExtensions: ["ts", "tsx", "mdx"],
+  // MkDocs uses directory URLs and relative asset paths beneath /docs/.
+  skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   async headers() {
     return [
@@ -23,4 +23,4 @@ const config: NextConfig = {
     ];
   },
 };
-export default createMDX({})(config);
+export default config;

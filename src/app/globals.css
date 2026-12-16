@@ -860,51 +860,6 @@ p {
 .prose .code-panel pre {
   border: 0;
 }
-.doc-layout {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 185px;
-  gap: 36px;
-  padding-block: 38px 70px;
-}
-.doc-nav,
-.toc {
-  align-self: start;
-  position: sticky;
-  top: 105px;
-}
-.doc-nav a,
-.toc a {
-  display: block;
-  padding: 8px 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-.doc-nav [aria-current="page"] {
-  color: var(--blue-400);
-  font-weight: 600;
-}
-.doc-nav h2,
-.toc h2 {
-  font-size: 14px;
-  letter-spacing: 0;
-  margin-bottom: 10px;
-}
-.doc-title {
-  font-size: clamp(35px, 4vw, 48px);
-  margin: 14px 0;
-}
-.breadcrumbs {
-  font-size: 13px;
-  color: var(--muted);
-}
-.doc-prev {
-  margin-top: 35px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-}
 .filters {
   display: flex;
   gap: 12px;
@@ -1073,13 +1028,6 @@ p {
   .footer-grid > div:first-child {
     grid-column: 1/-1;
   }
-  .doc-layout {
-    grid-template-columns: 165px minmax(0, 1fr);
-    gap: 22px;
-  }
-  .toc {
-    display: none;
-  }
 }
 @media (max-width: 620px) {
   .shell {
@@ -1215,22 +1163,6 @@ p {
   .page-content {
     padding-bottom: 44px;
   }
-  .doc-layout {
-    grid-template-columns: 1fr;
-    padding-top: 20px;
-  }
-  .doc-nav {
-    position: static;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 14px;
-  }
-  .doc-nav a {
-    display: inline-block;
-    margin-right: 14px;
-  }
-  .doc-prev {
-    flex-direction: column;
-  }
   .tabs button {
     padding: 12px 10px;
     font-size: 13px;
@@ -1245,20 +1177,6 @@ p {
     transition: none !important;
   }
 }
-.doc-search {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid #484848;
-  padding: 8px 10px;
-  border-radius: 5px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: var(--foreground);
-}
-.doc-nav .doc-search-result {
-  font-size: 12px;
-  padding-left: 10px;
-}
 
 .tech-logo {
   filter: invert(1);
@@ -1266,7 +1184,6 @@ p {
 }
 .hero-grid > *,
 .developer-grid > *,
-.community-grid > *,
-.doc-layout > * {
+.community-grid > * {
   min-width: 0;
 }

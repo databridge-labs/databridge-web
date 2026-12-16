@@ -1,6 +1,6 @@
+import { DocsLink } from "@/components/docs-link";
 import { Page } from "@/components/page";
 import { ArchitectureDiagram } from "@/components/diagrams";
-import { docsRepo } from "@/lib/product";
 export const metadata = {
   title: "Architecture",
   alternates: { canonical: "/architecture" },
@@ -25,9 +25,9 @@ export default function Architecture() {
         </p>
         <h2>Design references</h2>
         <p>
-          <a href={docsRepo}>
+          <DocsLink href="/docs/architecture/system-design/">
             Read the project architecture and design documents
-          </a>
+          </DocsLink>
           . These include planned components and should not be mistaken for
           current functionality.
         </p>

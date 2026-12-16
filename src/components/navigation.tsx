@@ -1,4 +1,5 @@
 "use client";
+import { DocsLink } from "@/components/docs-link";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X, Github, Star } from "lucide-react";
@@ -15,7 +16,7 @@ const groups = [
   },
   { label: "Integrations", href: "/integrations" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Documentation", href: "/docs" },
+  { label: "Documentation", href: "/docs/" },
   {
     label: "Resources",
     links: [
@@ -65,9 +66,15 @@ export default function Navigation({ stars }: { stars?: number }) {
         >
           {groups.map((g) =>
             g.href ? (
-              <Link key={g.label} onClick={close} href={g.href}>
-                {g.label}
-              </Link>
+              g.href.startsWith("/docs/") ? (
+                <DocsLink key={g.label} onClick={close} href={g.href}>
+                  {g.label}
+                </DocsLink>
+              ) : (
+                <Link key={g.label} onClick={close} href={g.href}>
+                  {g.label}
+                </Link>
+              )
             ) : (
               <div key={g.label} className="nav-group">
                 <button
@@ -90,13 +97,13 @@ export default function Navigation({ stars }: { stars?: number }) {
               </div>
             ),
           )}
-          <Link
-            href="/docs/getting-started"
+          <DocsLink
+            href="/docs/"
             onClick={close}
             className="btn primary mobile-cta"
           >
             Get started
-          </Link>
+          </DocsLink>
         </nav>
         <div className="nav-actions">
           <a
@@ -112,9 +119,9 @@ export default function Navigation({ stars }: { stars?: number }) {
               </span>
             )}
           </a>
-          <Link className="btn primary small" href="/docs/getting-started">
+          <DocsLink className="btn primary small" href="/docs/">
             Get started
-          </Link>
+          </DocsLink>
         </div>
         <button
           ref={menu}

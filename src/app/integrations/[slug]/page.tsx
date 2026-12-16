@@ -1,3 +1,4 @@
+import { DocsLink } from "@/components/docs-link";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { integrations, repo } from "@/lib/product";
@@ -32,8 +33,10 @@ export default async function Integration({ params }: Props) {
               : "Configure a file path and publication mode: error (default) or overwrite."}
         </p>
         <p>
-          <Link href="/docs/configuration">Configuration reference</Link> ·{" "}
-          <a href={`${repo}/blob/main/${item.source}`}>Implementation</a>
+          <DocsLink href="/docs/architecture/configuration-and-execution/">
+            Configuration reference
+          </DocsLink>{" "}
+          · <a href={`${repo}/blob/main/${item.source}`}>Implementation</a>
         </p>
         <Link href="/integrations">All integrations</Link>
       </div>

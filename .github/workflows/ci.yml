@@ -49,7 +49,8 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:3000/api/health | grep -F '"status":"ok"'
           curl --fail --silent http://127.0.0.1:3000/ --output /dev/null
-          curl --fail --silent http://127.0.0.1:3000/docs/getting-started --output /dev/null
+          curl --fail --silent --location http://127.0.0.1:3000/docs/ --output /dev/null
+          curl --fail --silent http://127.0.0.1:3000/docs/search/search_index.json --output /dev/null
           curl --fail --silent http://127.0.0.1:3000/brand/logo.png --output /dev/null
           test "$(docker exec databridge-web-ci id -u)" != "0"
       - name: Container logs

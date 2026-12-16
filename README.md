@@ -12,7 +12,7 @@
 
 ## Overview
 
-DataBridge Web is the public-facing website for the DataBridge open-source data integration engine. It includes product information, architecture, an integration catalog, technical documentation, a roadmap and development updates.
+DataBridge Web is the public-facing website for the DataBridge open-source data integration engine. It includes product information, architecture, an integration catalog, the official documentation, a roadmap and development updates.
 
 This repository contains the website only, not the Python execution engine or the future managed Cloud application.
 
@@ -24,7 +24,7 @@ This repository contains the website only, not the Python execution engine or th
 
 - Next.js App Router, React and strict TypeScript
 - Tailwind CSS, Geist fonts and Lucide icons
-- MDX documentation and Shiki syntax highlighting
+- Official MkDocs documentation proxy and Shiki syntax highlighting
 - pnpm with a committed lockfile
 - Vitest, Playwright and GitHub Actions
 - Docker and Docker Compose for self-hosted deployments
@@ -142,9 +142,8 @@ databridge-web/
 ├── docs/screenshots/    # Desktop and mobile previews
 ├── public/              # Brand and integration assets
 ├── src/
-│   ├── app/             # App Router, pages, metadata and health endpoint
+│   ├── app/             # App Router, pages, docs proxy and health endpoint
 │   ├── components/      # Reusable website components
-│   ├── content/docs/    # MDX documentation
 │   └── lib/             # Content, integrations and GitHub API
 ├── tests/               # Unit and Playwright browser tests
 ├── Dockerfile
@@ -157,6 +156,12 @@ databridge-web/
 ```
 
 The integration registry and examples live in `src/lib/product.ts`. Content follows the DataBridge engine's main branch; verify the engine implementation before updating capability claims.
+
+## Documentation
+
+The official documentation is maintained in [databridge-labs/docs](https://github.com/databridge-labs/docs). The website serves the existing GitHub Pages site under [databridge.xanmoy.com/docs/](https://databridge.xanmoy.com/docs/), including nested pages, search and static assets. No duplicate Markdown or MDX documentation is maintained here. Changes published by the documentation repository are picked up automatically, subject to the upstream and proxy cache lifetimes.
+
+The proxy requires outbound HTTPS access to `databridge-labs.github.io`. If the upstream is unavailable, the website returns a 503 with a link to the original documentation.
 
 ## Quality checks
 

@@ -1,5 +1,5 @@
+import { DocsLink } from "@/components/docs-link";
 import { Page } from "@/components/page";
-import Link from "next/link";
 export const metadata = {
   title: "Solutions",
   alternates: { canonical: "/solutions" },
@@ -32,9 +32,12 @@ export default function Solutions() {
           </article>
         ))}
       </div>
-      <Link className="text-link" href="/docs/configuration">
+      <DocsLink
+        className="text-link"
+        href="/docs/architecture/configuration-and-execution/"
+      >
         See pipeline configuration
-      </Link>
+      </DocsLink>
     </Page>
   );
 }
