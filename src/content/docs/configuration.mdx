@@ -1,0 +1,15 @@
+## Versioned YAML
+
+Configuration uses strict models. Version 1 includes pipeline metadata, a source, a CSV destination, execution settings, transformations and quality rules.
+
+## Sources and destinations
+
+SQLite accepts a file path, query, optional parameters and column schema. ClickHouse support is experimental and requires an optional driver. CSV accepts a path and either error or overwrite mode.
+
+## Transformation and quality
+
+Select columns in the requested order, rename them, and require that specified output columns contain no nulls. Schema consistency is checked across batches.
+
+## Environment references
+
+Use environment references in string values for secrets. Do not commit credentials or sensitive query results.

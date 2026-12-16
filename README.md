@@ -36,3 +36,5 @@ Import this repository in Vercel as a Next.js project. Use Node.js 24, the root 
 Add databridge.xanmoy.com to the Vercel project and follow its provided DNS record instructions. Do not modify the parent domain's existing DNS records. Configure main as the production branch and enable preview deployments. The Cloud subdomain belongs to a future separate application.
 
 No authentication, database, tracking or paid product is included.
+
+Technology marks are from [Simple Icons](https://github.com/simple-icons/simple-icons), used for identification only.
