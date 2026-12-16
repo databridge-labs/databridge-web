@@ -16,6 +16,11 @@ test("homepage navigation and example tabs", async ({ page }) => {
     "aria-selected",
     "true",
   );
+  await page.getByRole("tab", { name: "Pipeline YAML" }).click();
+  await page.evaluate(() => {
+    (document.activeElement as HTMLElement)?.blur();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
   await page.screenshot({
     path: "test-results/home-desktop.png",
     fullPage: true,
@@ -52,9 +57,39 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920])
           .getByRole("link", { name: "Documentation" }),
       ).toBeVisible();
       await page.keyboard.press("Escape");
+      await page.evaluate(() => {
+        (document.activeElement as HTMLElement)?.blur();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
       await page.screenshot({
         path: "test-results/home-mobile.png",
         fullPage: true,
       });
     }
   });
+
+test("copy code and canonical metadata", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://databridge.xanmoy.com",
+  );
+  await page.getByRole("button", { name: "Copy code" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "version: 1",
+  );
+});
+test("all sitemap pages respond", async ({ request }) => {
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  const xml = await sitemap.text();
+  const urls = Array.from(
+    xml.matchAll(/<loc>(.*?)<\/loc>/g),
+    (m) => new URL(m[1]).pathname,
+  );
+  expect(urls.length).toBeGreaterThan(15);
+  for (const url of urls)
+    expect((await request.get(url)).status(), url).toBe(200);
+});

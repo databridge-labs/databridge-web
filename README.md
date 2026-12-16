@@ -38,3 +38,8 @@ Add databridge.xanmoy.com to the Vercel project and follow its provided DNS reco
 No authentication, database, tracking or paid product is included.
 
 Technology marks are from [Simple Icons](https://github.com/simple-icons/simple-icons), used for identification only.
+
+## Website previews
+
+- [Desktop homepage](docs/screenshots/home-desktop.webp)
+- [Mobile homepage](docs/screenshots/home-mobile.webp)

@@ -30,12 +30,10 @@ describe("GitHub API", () => {
   it("returns metadata from a successful response", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue({
-          ok: true,
-          json: async () => ({ stargazers_count: 3 }),
-        }),
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ stargazers_count: 3 }),
+      }),
     );
     expect(await github()).toEqual({ stargazers_count: 3 });
   });
