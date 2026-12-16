@@ -28,3 +28,33 @@ jobs:
           name: browser-test-results
           path: test-results/
           if-no-files-found: ignore
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production container
+        run: docker build --tag databridge-web:ci .
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Start and smoke-test container
+        run: |
+          docker run --detach --name databridge-web-ci --publish 127.0.0.1:3000:3000 databridge-web:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:3000/api/health | grep -F '"status":"ok"'
+          curl --fail --silent http://127.0.0.1:3000/ --output /dev/null
+          curl --fail --silent http://127.0.0.1:3000/docs/getting-started --output /dev/null
+          curl --fail --silent http://127.0.0.1:3000/brand/logo.png --output /dev/null
+          test "$(docker exec databridge-web-ci id -u)" != "0"
+      - name: Container logs
+        if: always()
+        run: docker logs databridge-web-ci || true
+      - name: Cleanup
+        if: always()
+        run: docker rm --force databridge-web-ci || true

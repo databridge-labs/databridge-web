@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const config: NextConfig = {
+  // Keep standard Next.js output for Vercel and local production builds.
+  output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   async headers() {
