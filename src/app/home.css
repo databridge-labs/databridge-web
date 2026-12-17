@@ -306,17 +306,6 @@ body:has(.db-home) .header {
   font-family: var(--font-geist-mono), monospace;
   font-size: 10px;
 }
-.db-network figcaption {
-  margin-top: 12px;
-  color: #9da8b9;
-  font-size: 11px;
-  text-align: center;
-}
-.db-network figcaption a {
-  color: #9dc5ff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 @media (prefers-reduced-motion: reduce) {
   .db-network-rail span:nth-child(2)::after {
     animation: none;
@@ -950,10 +939,6 @@ body:has(.db-home) .header {
   }
   .db-network-format {
     font-size: 9px;
-  }
-  .db-network figcaption {
-    margin-top: 10px;
-    font-size: 10px;
   }
   .db-stack {
     padding-block: 12px 40px;

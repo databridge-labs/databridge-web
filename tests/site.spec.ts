@@ -13,9 +13,7 @@ test("homepage navigation and example tabs", async ({ page }) => {
   for (const stage of ["Extract", "Transform", "Validate", "Deliver"]) {
     await expect(diagram.getByText(stage, { exact: true })).toBeVisible();
   }
-  await expect(
-    diagram.getByRole("link", { name: "Available integrations" }),
-  ).toHaveAttribute("href", "/integrations");
+  await expect(diagram.getByText("Available integrations")).toHaveCount(0);
   const ecosystem = page.getByRole("region", {
     name: "Building for the modern data ecosystem",
   });

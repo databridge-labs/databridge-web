@@ -90,10 +90,6 @@ function PipelineVisual() {
         <span>Deliver</span>
       </div>
       <div className="db-network-format">Apache Arrow record batches</div>
-      <figcaption>
-        Connector vision ·{" "}
-        <Link href="/integrations">Available integrations</Link>
-      </figcaption>
     </figure>
   );
 }
