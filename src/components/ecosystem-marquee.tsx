@@ -38,6 +38,10 @@ export function EcosystemMarquee() {
   return (
     <section className="shell db-stack" aria-labelledby="ecosystem-heading">
       <h2 id="ecosystem-heading">Building for the modern data ecosystem</h2>
+      <p className="db-stack-summary">
+        SQLite and CSV are available; ClickHouse is experimental. All other
+        logos represent the planned ecosystem, not available integrations.
+      </p>
       <div className="db-stack-marquee" data-paused={paused}>
         {rows.map((row, index) => (
           <div

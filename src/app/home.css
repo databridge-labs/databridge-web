@@ -55,6 +55,12 @@ body:has(.db-home) .header {
   color: #c4c8d0;
   line-height: 1.55;
 }
+.db-hero-support {
+  margin: -12px 0 22px;
+  color: #aebed5;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .db-home .btn {
   border-radius: 5px;
   min-height: 46px;
@@ -324,6 +330,14 @@ body:has(.db-home) .header {
   letter-spacing: -0.015em;
   text-align: center;
   margin-bottom: 23px;
+}
+.db-stack-summary {
+  margin: -15px auto 24px;
+  max-width: 670px;
+  text-align: center;
+  color: #a1a1a1;
+  font-size: 12px;
+  line-height: 1.5;
 }
 .db-stack-marquee {
   --db-stack-fade: 32px;
@@ -879,20 +893,6 @@ body:has(.db-home) .header {
   color: #fff;
   border-color: #8faee9;
 }
-.db-community-stats {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  justify-content: flex-end;
-  font-size: 13px;
-  color: #e0ebff;
-}
-.db-community-stats span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
 @media (max-width: 1100px) {
   .db-hero-inner {
     gap: 30px;
@@ -943,8 +943,7 @@ body:has(.db-home) .header {
     align-items: start;
     gap: 24px;
   }
-  .db-community-actions,
-  .db-community-stats {
+  .db-community-actions {
     justify-content: flex-start;
   }
 }

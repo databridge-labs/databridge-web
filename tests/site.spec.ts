@@ -30,6 +30,10 @@ test("homepage navigation and example tabs", async ({ page }) => {
   });
   await expect(ecosystem.getByRole("listitem")).toHaveCount(23);
   await expect(
+    ecosystem.getByText(/All other logos represent the planned ecosystem/),
+  ).toBeVisible();
+  await expect(page.locator(".db-community-stats")).toHaveCount(0);
+  await expect(
     ecosystem.getByRole("img", { name: "Microsoft Fabric" }),
   ).toBeVisible();
   await expect(
@@ -50,6 +54,7 @@ test("homepage navigation and example tabs", async ({ page }) => {
   await page.keyboard.press("Escape");
   await page.getByRole("tab", { name: "CLI" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("databridge run");
+  await expect(page.getByRole("tabpanel")).toContainText("Rows loaded: 2");
   await page.getByRole("tab", { name: "CLI" }).press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Python SDK" })).toHaveAttribute(
     "aria-selected",

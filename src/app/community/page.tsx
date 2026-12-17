@@ -26,7 +26,7 @@ export default async function Community() {
             </a>
           </li>
           <li>
-            <a href={repo + "/issues"}>Issue tracker</a>
+            <a href={repo + "/issues"}>Issues and feature requests</a>
           </li>
           <li>
             <a href={repo}>Source repository</a>

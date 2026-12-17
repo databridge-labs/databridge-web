@@ -14,13 +14,18 @@ export default function Roadmap() {
         {[
           [
             "Engine foundation",
-            "Implemented",
-            "Configuration, SQLite, transformations, quality checks, CSV, CLI and Python SDK.",
+            "Available",
+            "Completed 16 Dec 2026: SQLite-to-CSV pipeline execution, CLI and Python SDK.",
           ],
           [
             "Connectivity",
-            "In development",
-            "Experimental ClickHouse support and additional database and file adapters.",
+            "Experimental",
+            "ClickHouse source adapter added 16 Dec 2026; live-server verification is not established.",
+          ],
+          [
+            "Additional connectivity",
+            "Planned",
+            "More database, warehouse, API and file adapters.",
           ],
           [
             "Processing and reliability",

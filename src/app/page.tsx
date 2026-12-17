@@ -7,8 +7,6 @@ import {
   ShieldCheck,
   FileSpreadsheet,
   Cloud,
-  GitFork,
-  Star,
   Check,
   Braces,
   ArrowRight,
@@ -20,7 +18,6 @@ import {
 import { DeveloperTabs } from "@/components/code";
 import { EcosystemMarquee } from "@/components/ecosystem-marquee";
 import { demo, integrations, repo, origin } from "@/lib/product";
-import { github, type RepoMetadata } from "@/lib/github";
 import { highlight } from "@/lib/highlight";
 import "./home.css";
 
@@ -94,12 +91,9 @@ function PipelineVisual() {
 }
 
 export default async function Home() {
-  const [examples, info] = await Promise.all([
-    Promise.all(
-      demo.map(async (e) => ({ ...e, html: await highlight(e.code, e.lang) })),
-    ),
-    github<RepoMetadata>(),
-  ]);
+  const examples = await Promise.all(
+    demo.map(async (e) => ({ ...e, html: await highlight(e.code, e.lang) })),
+  );
   return (
     <div className="db-home">
       <section className="db-hero">
@@ -113,6 +107,9 @@ export default async function Home() {
             <p className="db-lead">
               Move, transform and validate data with a Python-native engine.
               Build reproducible pipelines that run on your infrastructure.
+            </p>
+            <p className="db-hero-support">
+              SQLite to CSV is available today; ClickHouse is experimental.
             </p>
             <div className="actions">
               <DocsLink href="/docs/" className="btn primary">
@@ -216,10 +213,7 @@ export default async function Home() {
                 </div>
                 <div>
                   <h3>Publish with confidence.</h3>
-                  <p>
-                    Stage CSV output and publish it atomically only after
-                    successful execution.
-                  </p>
+                  <p>Write CSV output using a staged publication process.</p>
                 </div>
               </article>
               <Link className="db-inline-link" href="/product">
@@ -240,8 +234,9 @@ export default async function Home() {
               to execution.
             </h2>
             <p>
-              Keep pipeline definitions in version control. Validate and execute
-              them from a terminal or call the same engine directly from Python.
+              Keep pipeline definitions in version control. The SQLite-to-CSV
+              quickstart uses synthetic records and runs directly from the
+              terminal.
             </p>
             <ul>
               <li>
@@ -254,9 +249,12 @@ export default async function Home() {
                 <Check size={19} /> Reusable Python Pipeline interface
               </li>
             </ul>
-            <DocsLink href="/docs/" className="btn secondary">
-              Read the documentation
-            </DocsLink>
+            <a
+              href={`${repo}#quickstart-python-312-git-and-uv`}
+              className="btn secondary"
+            >
+              Run the quickstart
+            </a>
           </div>
           <DeveloperTabs examples={examples} />
         </div>
@@ -299,7 +297,7 @@ export default async function Home() {
                     ? "Experimental Arrow streaming source."
                     : item.slug === "sqlite"
                       ? "Extract query results as Arrow batches."
-                      : "Atomically publish batch output to files."}
+                      : "Publish validated batches to CSV files."}
                 </p>
                 <div className="db-connector-bottom">
                   <span
@@ -395,16 +393,6 @@ export default async function Home() {
             <Link className="btn secondary" href="/community">
               Contribute
             </Link>
-            {info && (
-              <div className="db-community-stats">
-                <span>
-                  <Star size={16} /> {info.stargazers_count} stars
-                </span>
-                <span>
-                  <GitFork size={16} /> {info.forks_count} forks
-                </span>
-              </div>
-            )}
           </div>
         </div>
       </section>

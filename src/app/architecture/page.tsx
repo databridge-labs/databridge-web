@@ -1,6 +1,6 @@
 import { DocsLink } from "@/components/docs-link";
 import { Page } from "@/components/page";
-import { ArchitectureDiagram } from "@/components/diagrams";
+import { ArchitectureDiagram, FlowDiagram } from "@/components/diagrams";
 export const metadata = {
   title: "Architecture",
   alternates: { canonical: "/architecture" },
@@ -11,6 +11,7 @@ export default function Architecture() {
       title="Engine architecture"
       description="A Python control layer coordinates Arrow record batches through explicit stages."
     >
+      <FlowDiagram />
       <ArchitectureDiagram />
       <div className="prose">
         <h2>Data interchange</h2>

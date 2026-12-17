@@ -13,7 +13,7 @@ export function FlowDiagram() {
   return (
     <figure
       className="flow"
-      aria-label="SQLite or experimental ClickHouse source, Arrow extraction, transformation and validation in DataBridge, then atomic CSV publication"
+      aria-label="SQLite or experimental ClickHouse source, Arrow extraction, transformation and validation in DataBridge, then staged CSV publication"
     >
       <div className="flow-top">
         <span>
@@ -64,7 +64,7 @@ export function FlowDiagram() {
           </div>
           <div className="engine-stage">
             <GitBranch size={17} />
-            Publish <span>Atomic</span>
+            Deliver <span>CSV</span>
           </div>
         </div>
         <div className="wire">

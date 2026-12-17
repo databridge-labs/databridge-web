@@ -12,7 +12,7 @@
 
 ## Overview
 
-DataBridge Web is the public-facing website for the DataBridge open-source data integration engine. It includes product information, architecture, an integration catalog, the official documentation, a roadmap and development updates.
+DataBridge Web is the public-facing website for the DataBridge open-source data integration engine. Data pipelines. Built as code. It includes product information, architecture, an integration catalog, the official documentation, a roadmap and development updates. SQLite-to-CSV is available, ClickHouse is experimental and additional connectors are planned. For the verified engine demo, see the [engine quickstart](https://github.com/databridge-labs/databridge#quickstart-python-312-git-and-uv).
 
 This repository contains the website only, not the Python execution engine or the future managed Bridgehouse application.
 
@@ -24,7 +24,7 @@ This repository contains the website only, not the Python execution engine or th
 
 - Next.js App Router, React and strict TypeScript
 - Tailwind CSS, Geist fonts and Lucide icons
-- Official MkDocs documentation proxy and Shiki syntax highlighting
+- Official documentation proxy and Shiki syntax highlighting
 - pnpm with a committed lockfile
 - Vitest, Playwright and GitHub Actions
 - Docker and Docker Compose for self-hosted deployments

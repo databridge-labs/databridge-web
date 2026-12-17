@@ -8,7 +8,7 @@ export default function Integrations() {
   return (
     <Page
       title="Integrations"
-      description="Explore the source and destination adapters implemented in the DataBridge engine. Experimental adapters are labeled separately."
+      description="SQLite source and CSV destination are available. ClickHouse source is experimental; other connectors are planned."
     >
       <Catalog />
     </Page>

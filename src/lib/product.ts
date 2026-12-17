@@ -55,11 +55,11 @@ pipeline:
   name: customers
 source:
   type: sqlite
-  path: input/example.db
-  query: SELECT id, name FROM customers
+  path: quickstart-demo/customers.db
+  query: SELECT id, name FROM customers ORDER BY id
 destination:
   type: csv
-  path: output/customers.csv
+  path: quickstart-demo/customers.csv
   mode: error
 execution:
   batch_size: 50000
@@ -70,8 +70,7 @@ quality:
   required_columns: [customer_id, name]`;
 export const setup = `git clone https://github.com/databridge-labs/databridge.git
 cd databridge
-uv sync --locked
-uv run databridge --help`;
+uv sync --locked --no-dev`;
 export const demo = [
   {
     label: "Pipeline YAML",
@@ -84,11 +83,17 @@ export const demo = [
     label: "CLI",
     filename: "Terminal",
     lang: "bash",
-    code: `uv run databridge validate pipeline.yaml
+    code: `uv run --locked --no-dev python examples/quickstart.py
+uv run --locked --no-dev databridge validate quickstart-demo/pipeline.yaml
 # Configuration valid.
-uv run databridge run pipeline.yaml
-# Reports rows loaded and duration on success`,
-    note: "Validate configuration without a database connection. Run requires the source database and tables.",
+uv run --locked --no-dev databridge run quickstart-demo/pipeline.yaml
+# Rows loaded: 2
+# Duration: 0.010 seconds
+cat quickstart-demo/customers.csv
+# "customer_id","name"
+# 1,"Alice"
+# 2,"Bob"`,
+    note: "Verified with synthetic data in a fresh Python 3.12 environment. Duration varies. Start with the quickstart installation instructions.",
   },
   {
     label: "Python SDK",
@@ -96,10 +101,10 @@ uv run databridge run pipeline.yaml
     lang: "python",
     code: `from databridge import Pipeline
 
-pipeline = Pipeline.from_yaml("pipeline.yaml")
+pipeline = Pipeline.from_yaml("quickstart-demo/pipeline.yaml")
 result = pipeline.run()
 print(result.rows_loaded)
 print(result.duration_seconds)`,
-    note: "The public Pipeline interface loads a reusable configuration and returns publication metrics.",
+    note: "Create the example with the quickstart script first. Run this in place of the CLI run, before the CSV exists.",
   },
 ] as const;
