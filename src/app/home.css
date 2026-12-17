@@ -84,7 +84,10 @@ body:has(.db-home) .header {
 .db-blueprint {
   position: relative;
   margin: 0;
-  padding: 24px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+  padding: 18px;
   border: 1px solid #4670a9;
   border-radius: 8px;
   background-color: #101e38;
@@ -102,7 +105,7 @@ body:has(.db-home) .header {
   justify-content: space-between;
   gap: 8px;
   border-bottom: 1px solid #355079;
-  padding-bottom: 17px;
+  padding-bottom: 12px;
   font-size: 12px;
   color: #a7bfdd;
 }
@@ -130,7 +133,7 @@ body:has(.db-home) .header {
   grid-template-columns: 1fr 1.6fr 1fr;
   text-align: center;
   gap: 12px;
-  margin: 26px 0 14px;
+  margin: 16px 0 10px;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -143,7 +146,7 @@ body:has(.db-home) .header {
     minmax(65px, 1fr) minmax(13px, 0.35fr) minmax(145px, 1.75fr)
     minmax(13px, 0.35fr) minmax(65px, 1fr);
   align-items: center;
-  padding-bottom: 28px;
+  padding-bottom: 0;
 }
 .db-flow-endpoint {
   align-self: center;
@@ -152,8 +155,8 @@ body:has(.db-home) .header {
   min-width: 0;
 }
 .db-endpoint-icon {
-  min-height: 59px;
-  padding: 6px 2px;
+  min-height: 50px;
+  padding: 5px 2px;
   background: #192b48;
   border: 1px solid #426596;
   border-radius: 5px;
@@ -194,7 +197,7 @@ body:has(.db-home) .header {
   box-shadow: 0 0 8px #a8cfff;
 }
 .db-engine {
-  padding: 12px;
+  padding: 10px;
   border: 1px solid #6293ed;
   background: linear-gradient(145deg, #244b95, #152b54);
   border-radius: 7px;
@@ -207,12 +210,12 @@ body:has(.db-home) .header {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  margin-bottom: 13px;
+  margin-bottom: 9px;
   font-size: 14px;
 }
 .db-engine-stack {
   display: grid;
-  gap: 7px;
+  gap: 5px;
 }
 .db-engine-stack > div {
   display: flex;
@@ -222,7 +225,7 @@ body:has(.db-home) .header {
   background: #102344;
   border: 1px solid #5176ad;
   border-radius: 4px;
-  padding: 8px 7px;
+  padding: 6px 7px;
 }
 .db-engine-stack span {
   display: flex;
@@ -245,60 +248,11 @@ body:has(.db-home) .header {
   gap: 6px;
   color: #b9d4fa;
   font-size: 10px;
-  margin-top: 12px;
-}
-.db-blueprint-bottom {
-  display: grid;
-  grid-template-columns: 1fr 18px 1.2fr;
-  gap: 12px;
-  align-items: center;
-  border-top: 1px solid #36537d;
-  padding-top: 18px;
-}
-.db-blueprint-bottom > div:not(.db-schema-arrow):not(.db-validation) {
-  padding: 9px 10px;
-  border: 1px solid #344a70;
-  background: #132440;
-  border-radius: 4px;
-}
-.db-blueprint-bottom span {
-  display: block;
-  font-size: 10px;
-  color: #a7bfdd;
-  margin-bottom: 5px;
-}
-.db-blueprint-bottom code {
-  display: flex;
-  justify-content: space-between;
-  gap: 4px;
-  white-space: nowrap;
-  color: #e0eaff;
-}
-.db-blueprint-bottom code b {
-  font-weight: 400;
-  color: #8dbdff;
-}
-.db-schema-arrow {
-  color: #85b8ff;
-}
-.db-blueprint-bottom .db-validation {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #9ed9bf;
-}
-.db-blueprint-bottom .db-validation span {
-  color: #b5d3c6;
-  font-size: 11px;
-  margin: 0;
-}
-.db-validation br {
-  display: none;
+  margin-top: 8px;
 }
 .db-blueprint figcaption {
   position: absolute;
-  bottom: -28px;
+  bottom: -24px;
   right: 0;
   color: #a1b2c8;
   font-size: 11px;
@@ -827,9 +781,10 @@ body:has(.db-home) .header {
   }
   .db-blueprint {
     width: 100%;
-    max-width: 630px;
+    max-width: 520px;
+    justify-self: center;
     margin-inline: auto;
-    padding: 24px;
+    padding: 18px;
   }
   .db-engine-stack code {
     display: inline;
@@ -868,7 +823,8 @@ body:has(.db-home) .header {
   }
   .db-hero-inner {
     padding-top: 46px;
-    gap: 34px;
+    padding-bottom: 46px;
+    gap: 25px;
   }
   .db-hero h1 {
     font-size: clamp(36px, 9.5vw, 53px);
@@ -877,17 +833,18 @@ body:has(.db-home) .header {
     margin-block: 20px 25px;
   }
   .db-blueprint {
-    padding: 13px;
+    max-width: 410px;
+    padding: 10px;
   }
   .db-blueprint-top {
-    padding-bottom: 12px;
+    padding-bottom: 8px;
     font-size: 10px;
   }
   .db-blueprint code {
     font-size: 9px;
   }
   .db-flow-lanes {
-    margin-top: 18px;
+    margin: 12px 0 8px;
     font-size: 8px;
     gap: 4px;
   }
@@ -895,18 +852,24 @@ body:has(.db-home) .header {
     grid-template-columns:
       minmax(40px, 1fr) 10px minmax(116px, 1.8fr)
       10px minmax(40px, 1fr);
-    padding-bottom: 18px;
+    padding-bottom: 0;
   }
   .db-engine {
-    padding: 7px;
+    padding: 6px;
   }
   .db-engine-head {
     font-size: 11px;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
   }
   .db-engine-head img {
     width: 22px;
     height: 22px;
+  }
+  .db-engine-stack {
+    gap: 4px;
+  }
+  .db-engine-stack > div {
+    padding: 4px 5px;
   }
   .db-engine-stack span {
     font-size: 10px;
@@ -919,33 +882,22 @@ body:has(.db-home) .header {
   }
   .db-engine-foot {
     font-size: 8px;
-    margin-top: 7px;
+    margin-top: 5px;
     gap: 3px;
+  }
+  .db-flow-endpoint {
+    gap: 5px;
   }
   .db-endpoint-icon {
-    min-height: 48px;
-    padding: 5px 1px;
-    gap: 3px;
+    min-height: 39px;
+    padding: 4px 1px;
+    gap: 2px;
   }
   .db-endpoint-icon svg {
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 15px;
   }
   .db-endpoint-icon span {
-    font-size: 9px;
-  }
-  .db-blueprint-bottom {
-    gap: 7px;
-    grid-template-columns: 1fr 13px 1.2fr;
-    padding-top: 12px;
-  }
-  .db-blueprint-bottom > div:not(.db-schema-arrow):not(.db-validation) {
-    padding: 6px;
-  }
-  .db-blueprint-bottom code {
-    font-size: 8px;
-  }
-  .db-blueprint-bottom .db-validation span {
     font-size: 9px;
   }
   .db-stack {

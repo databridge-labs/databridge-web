@@ -113,33 +113,6 @@ function PipelineVisual() {
           </div>
         </div>
       </div>
-      <div className="db-blueprint-bottom">
-        <div>
-          <span>Input schema</span>
-          <code>
-            id <b>int64</b>
-          </code>
-          <code>
-            name <b>string</b>
-          </code>
-        </div>
-        <div className="db-schema-arrow">
-          <ArrowRight size={21} />
-        </div>
-        <div>
-          <span>Output schema</span>
-          <code>
-            customer_id <b>int64</b>
-          </code>
-          <code>
-            name <b>string</b>
-          </code>
-        </div>
-        <div className="db-validation">
-          <ShieldCheck size={19} />
-          <span>Required columns checked before write</span>
-        </div>
-      </div>
       <figcaption>
         Connector vision ·{" "}
         <Link href="/integrations">Available integrations</Link>

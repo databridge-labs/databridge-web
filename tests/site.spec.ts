@@ -71,6 +71,13 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920])
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    if (width <= 390) {
+      const diagram = page.getByRole("figure", {
+        name: /DataBridge connector vision/,
+      });
+      const bounds = await diagram.boundingBox();
+      expect(bounds?.height).toBeLessThanOrEqual(280);
+    }
     if (width === 390) {
       await page.getByRole("button", { name: "Open navigation" }).click();
       await expect(
