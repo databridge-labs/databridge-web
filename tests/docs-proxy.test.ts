@@ -35,7 +35,7 @@ describe("official docs proxy", () => {
     expect(fetcher.mock.calls[0][0]).toBe(
       "https://databridge-labs.github.io/docs/",
     );
-    const asset = await serveDocs(local("/docs/search/search_index.json"));
+    const asset = await serveDocs(local("/docs/search-index.json"));
     expect(await asset.text()).toBe("{}");
     expect(asset.headers.get("content-type")).toBe("application/json");
   });

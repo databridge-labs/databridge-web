@@ -23,7 +23,7 @@ function unavailable() {
 export async function serveDocs(request: Request): Promise<Response> {
   const { pathname, search } = new URL(request.url);
   const head = request.method === "HEAD";
-  // Keep the MkDocs directory URLs slash-terminated so all relative links,
+  // Keep the Docusaurus directory URLs slash-terminated so all relative links,
   // search workers, CSS, images and scripts resolve under /docs/.
   const normalized = pathname.replace(/\/$/, "");
   const alias = legacy[normalized];
@@ -77,7 +77,7 @@ export async function serveDocs(request: Request): Promise<Response> {
       "X-Content-Type-Options": "nosniff",
     });
     if (head) return new Response(null, { status: response.status, headers });
-    // MkDocs emits canonical URLs and sitemap URLs using site_url. Keep them
+    // Docusaurus emits canonical URLs and sitemap URLs using site_url. Keep them
     // on the public website, while leaving the original site and repo intact.
     if (contentType.includes("text/html") || contentType.includes("xml")) {
       const content = (await response.text()).replaceAll(
