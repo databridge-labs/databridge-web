@@ -1,14 +1,14 @@
 import { Page } from "@/components/page";
 import Link from "next/link";
 export const metadata = {
-  title: "DataBridge Cloud",
+  title: "Bridgehouse",
   alternates: { canonical: "/cloud" },
 };
-export default function Cloud() {
+export default function Bridgehouse() {
   return (
     <Page
-      title="DataBridge Cloud"
-      description="A proposed managed platform built on the DataBridge execution engine."
+      title="Bridgehouse"
+      description="The planned managed DataBridge platform for running, scheduling and monitoring pipelines."
     >
       <div className="prose">
         <span className="status">Planned</span>
@@ -19,8 +19,8 @@ export default function Cloud() {
           <li>Team workspaces and managed connections</li>
         </ul>
         <p>
-          The Cloud application is planned for cloud.databridge.xanmoy.com. No
-          hosted service, pricing or sign-up is available today.
+          Bridgehouse is planned for cloud.databridge.xanmoy.com. No hosted
+          service, pricing or sign-up is available today.
         </p>
         <Link href="/roadmap">View the roadmap</Link>
       </div>

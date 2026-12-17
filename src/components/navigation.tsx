@@ -10,7 +10,7 @@ const groups = [
     links: [
       ["Engine", "/product"],
       ["Architecture", "/architecture"],
-      ["Cloud roadmap", "/cloud"],
+      ["Bridgehouse", "/cloud"],
     ],
   },
   { label: "Integrations", href: "/integrations" },

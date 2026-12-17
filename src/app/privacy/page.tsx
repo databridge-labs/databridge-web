@@ -18,7 +18,8 @@ export default function Privacy() {
         </p>
         <p>
           External links are subject to the destination provider’s privacy
-          terms. The DataBridge Cloud application is not part of this website.
+          terms. The planned Bridgehouse application is not part of this
+          website.
         </p>
       </div>
     </Page>

@@ -30,7 +30,7 @@ export default function Roadmap() {
           [
             "Console and managed execution",
             "Planned",
-            "Operations Console and DataBridge Cloud.",
+            "Operations Console and the managed Bridgehouse platform.",
           ],
         ].map(([title, status, desc]) => (
           <article key={title}>

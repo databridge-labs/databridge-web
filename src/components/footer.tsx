@@ -9,7 +9,7 @@ const columns = [
     ["Engine", "/product"],
     ["Integrations", "/integrations"],
     ["Architecture", "/architecture"],
-    ["Cloud", "/cloud"],
+    ["Bridgehouse", "/cloud"],
   ],
   [
     "Developers",

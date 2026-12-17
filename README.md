@@ -14,7 +14,7 @@
 
 DataBridge Web is the public-facing website for the DataBridge open-source data integration engine. It includes product information, architecture, an integration catalog, the official documentation, a roadmap and development updates.
 
-This repository contains the website only, not the Python execution engine or the future managed Cloud application.
+This repository contains the website only, not the Python execution engine or the future managed Bridgehouse application.
 
 ![DataBridge website preview](docs/screenshots/home-desktop.webp)
 
@@ -203,7 +203,7 @@ Vercel remains an independent deployment option; a container is not required.
 4. Set the optional server-side `GITHUB_TOKEN` environment variable.
 5. Add `databridge.xanmoy.com` and follow Vercel's provided DNS instructions.
 
-The website uses regular Next.js output outside the Docker build. The Cloud subdomain, `cloud.databridge.xanmoy.com`, is reserved for a separate future application.
+The website uses regular Next.js output outside the Docker build. The Bridgehouse subdomain, `cloud.databridge.xanmoy.com`, is reserved for a separate future application.
 
 ## Contributing
 

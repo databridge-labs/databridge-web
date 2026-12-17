@@ -14,6 +14,17 @@ test("homepage navigation and example tabs", async ({ page }) => {
     await expect(diagram.getByText(stage, { exact: true })).toBeVisible();
   }
   await expect(diagram.getByText("Available integrations")).toHaveCount(0);
+  const deployment = page.getByRole("region", {
+    name: "One engine. Two ways to run it.",
+  });
+  await expect(
+    deployment.getByRole("heading", { name: "DataBridge OSS" }),
+  ).toBeVisible();
+  const bridgehouse = deployment.getByRole("article", { name: "Bridgehouse" });
+  await expect(bridgehouse.getByText("Planned", { exact: true })).toBeVisible();
+  await expect(
+    bridgehouse.getByRole("link", { name: "Explore Bridgehouse" }),
+  ).toHaveAttribute("href", "/cloud");
   const ecosystem = page.getByRole("region", {
     name: "Building for the modern data ecosystem",
   });
@@ -175,4 +186,12 @@ test("official documentation stays on the website origin", async ({
   await expect(
     page.locator('[class*="suggestion_"] [class*="hitTitle_"]').first(),
   ).toBeVisible({ timeout: 20000 });
+});
+
+test("Bridgehouse product page", async ({ page }) => {
+  await page.goto("/cloud");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Bridgehouse",
+  );
+  await expect(page.getByText("Planned", { exact: true })).toBeVisible();
 });

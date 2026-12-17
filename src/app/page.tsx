@@ -11,7 +11,6 @@ import {
   Star,
   Check,
   Braces,
-  Container,
   ArrowRight,
   Database,
   Files,
@@ -318,52 +317,61 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="db-deployment">
+      <section className="db-deployment" aria-labelledby="deployment-heading">
         <div className="shell">
-          <div className="db-section-heading">
-            <div>
-              <p className="db-kicker">Deployment</p>
-              <h2>
-                Your infrastructure.
-                <br />
-                Your execution.
-              </h2>
-            </div>
-            <p>
-              Start with the open-source engine today. A managed DataBridge
-              experience is on the roadmap.
-            </p>
-          </div>
+          <h2 id="deployment-heading">One engine. Two ways to run it.</h2>
           <div className="db-deploy-grid">
-            <article className="db-oss">
-              <div className="db-deployment-icon">
-                <Terminal size={30} strokeWidth={1.5} />
-                <span>Available today</span>
+            <article className="db-oss" aria-labelledby="oss-heading">
+              <div className="db-deploy-top">
+                <span className="db-deploy-type">
+                  <Terminal size={19} aria-hidden="true" /> Self-hosted
+                </span>
+                <span className="db-deploy-status">Available today</span>
               </div>
-              <h3>DataBridge OSS</h3>
-              <p>
-                Run pipelines in your own Python environment without a mandatory
-                control plane.
-              </p>
-              <div className="db-deploy-detail">
-                <Container size={20} /> Docker-based development environment
-              </div>
+              <h3 id="oss-heading">DataBridge OSS</h3>
+              <p>Build and run data pipelines on your own infrastructure.</p>
+              <ul className="db-deploy-features">
+                <li>
+                  <Check size={17} aria-hidden="true" /> Versioned YAML and
+                  Python SDK
+                </li>
+                <li>
+                  <Check size={17} aria-hidden="true" /> Local pipeline
+                  execution via CLI
+                </li>
+                <li>
+                  <Check size={17} aria-hidden="true" /> Docker development
+                  environment
+                </li>
+              </ul>
               <DocsLink className="btn primary" href="/docs/">
                 Get started
               </DocsLink>
             </article>
-            <article className="db-cloud">
-              <div className="db-deployment-icon">
-                <Cloud size={32} strokeWidth={1.5} />
-                <span>Planned</span>
+            <article
+              className="db-bridgehouse"
+              aria-labelledby="bridgehouse-heading"
+            >
+              <div className="db-deploy-top">
+                <span className="db-deploy-type">
+                  <Cloud size={20} aria-hidden="true" /> Managed platform
+                </span>
+                <span className="db-deploy-status">Planned</span>
               </div>
-              <h3>DataBridge Cloud</h3>
+              <h3 id="bridgehouse-heading">
+                Bridgehouse<span aria-hidden="true">.</span>
+              </h3>
               <p>
-                A future managed platform for pipeline scheduling, monitoring
-                and team workspaces.
+                The hosted DataBridge experience, designed to manage pipelines
+                from one place.
               </p>
+              <ul className="db-deploy-features">
+                <li>Managed execution and scheduling</li>
+                <li>Centralized pipeline monitoring</li>
+                <li>Team workspaces and connections</li>
+              </ul>
               <Link className="btn secondary" href="/cloud">
-                View cloud roadmap
+                Explore Bridgehouse
               </Link>
             </article>
           </div>
