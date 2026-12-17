@@ -21,6 +21,7 @@ import {
   Upload,
 } from "lucide-react";
 import { DeveloperTabs } from "@/components/code";
+import { EcosystemMarquee } from "@/components/ecosystem-marquee";
 import { demo, integrations, repo, origin } from "@/lib/product";
 import { github, type RepoMetadata } from "@/lib/github";
 import { highlight } from "@/lib/highlight";
@@ -182,46 +183,7 @@ export default async function Home() {
           </div>
           <PipelineVisual />
         </div>
-        <section className="shell db-stack" aria-labelledby="ecosystem-heading">
-          <h2 id="ecosystem-heading">Building for the modern data ecosystem</h2>
-          <ul className="db-stack-logos">
-            {[
-              ["aws", "Amazon Web Services (AWS)"],
-              ["azure", "Microsoft Azure"],
-              ["google-cloud", "Google Cloud (GCP)"],
-              ["databricks", "Databricks"],
-              ["snowflake", "Snowflake"],
-              ["clickhouse", "ClickHouse"],
-              ["fabric", "Microsoft Fabric"],
-              ["bigquery", "Google BigQuery"],
-              ["redshift", "Amazon Redshift"],
-              ["postgresql", "PostgreSQL"],
-              ["mysql", "MySQL"],
-              ["sql-server", "Microsoft SQL Server"],
-              ["oracle", "Oracle Database"],
-              ["mongodb", "MongoDB"],
-              ["sqlite", "SQLite"],
-              ["duckdb", "DuckDB"],
-              ["s3", "Amazon S3"],
-              ["azure-blob", "Azure Blob Storage"],
-              ["google-cloud-storage", "Google Cloud Storage"],
-              ["parquet", "Apache Parquet"],
-              ["csv", "CSV"],
-              ["json", "JSON"],
-              ["excel", "Microsoft Excel"],
-            ].map(([slug, name]) => (
-              <li key={slug}>
-                <Image
-                  src={`/ecosystem/${slug}.svg`}
-                  width={32}
-                  height={32}
-                  alt=""
-                />
-                <span>{name}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <EcosystemMarquee />
       </section>
 
       <section className="db-capabilities" id="capabilities">
