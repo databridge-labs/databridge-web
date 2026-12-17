@@ -20,10 +20,7 @@ body:has(.db-home) .header {
   border-bottom-color: transparent;
 }
 .db-hero {
-  background:
-    linear-gradient(to bottom, var(--background), transparent 160px),
-    radial-gradient(ellipse at 84% 27%, #193a75 0%, transparent 48%),
-    var(--background);
+  background: var(--background);
   overflow: hidden;
 }
 .db-hero-inner {
