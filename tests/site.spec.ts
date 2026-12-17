@@ -13,6 +13,12 @@ test("homepage navigation and example tabs", async ({ page }) => {
   await expect(
     diagram.getByRole("link", { name: "Available integrations" }),
   ).toHaveAttribute("href", "/integrations");
+  const ecosystem = page.getByRole("region", {
+    name: "Building for the modern data ecosystem",
+  });
+  await expect(ecosystem.getByRole("listitem")).toHaveCount(23);
+  await expect(ecosystem.getByText("Microsoft Fabric")).toBeVisible();
+  await expect(ecosystem.getByText("Apache Parquet")).toBeVisible();
   await page.getByRole("button", { name: "Product", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "Engine", exact: true }).first(),

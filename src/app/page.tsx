@@ -182,30 +182,46 @@ export default async function Home() {
           </div>
           <PipelineVisual />
         </div>
-        <div className="shell db-stack">
-          <p>
-            Built on proven <br />
-            open-source technology
-          </p>
-          <div className="db-stack-logos">
+        <section className="shell db-stack" aria-labelledby="ecosystem-heading">
+          <h2 id="ecosystem-heading">Building for the modern data ecosystem</h2>
+          <ul className="db-stack-logos">
             {[
-              ["python", "Python"],
-              ["apachearrow", "Apache Arrow"],
+              ["aws", "Amazon Web Services (AWS)"],
+              ["azure", "Microsoft Azure"],
+              ["google-cloud", "Google Cloud (GCP)"],
+              ["databricks", "Databricks"],
+              ["snowflake", "Snowflake"],
+              ["clickhouse", "ClickHouse"],
+              ["fabric", "Microsoft Fabric"],
+              ["bigquery", "Google BigQuery"],
+              ["redshift", "Amazon Redshift"],
+              ["postgresql", "PostgreSQL"],
+              ["mysql", "MySQL"],
+              ["sql-server", "Microsoft SQL Server"],
+              ["oracle", "Oracle Database"],
+              ["mongodb", "MongoDB"],
               ["sqlite", "SQLite"],
-              ["docker", "Docker"],
+              ["duckdb", "DuckDB"],
+              ["s3", "Amazon S3"],
+              ["azure-blob", "Azure Blob Storage"],
+              ["google-cloud-storage", "Google Cloud Storage"],
+              ["parquet", "Apache Parquet"],
+              ["csv", "CSV"],
+              ["json", "JSON"],
+              ["excel", "Microsoft Excel"],
             ].map(([slug, name]) => (
-              <div key={slug}>
+              <li key={slug}>
                 <Image
-                  src={`/integrations/${slug}.svg`}
-                  width={31}
-                  height={31}
+                  src={`/ecosystem/${slug}.svg`}
+                  width={32}
+                  height={32}
                   alt=""
                 />
                 <span>{name}</span>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       </section>
 
       <section className="db-capabilities" id="capabilities">

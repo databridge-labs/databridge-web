@@ -309,32 +309,44 @@ body:has(.db-home) .header {
   text-underline-offset: 2px;
 }
 .db-stack {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 32px;
-  align-items: center;
   border-top: 1px solid #4a4e58;
-  padding-block: 28px 35px;
+  padding-block: 32px 42px;
 }
-.db-stack p {
-  color: #aeb3bd;
-  font-size: 13px;
+.db-stack h2 {
+  color: #b7bcc5;
+  font-size: clamp(17px, 1.65vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 30px;
 }
 .db-stack-logos {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 24px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 24px 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
-.db-stack-logos > div {
+.db-stack-logos li {
   display: flex;
+  min-width: 0;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: #d3d8e1;
-  font-size: 18px;
-  font-weight: 550;
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.db-stack-logos img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .db-capabilities,
 .db-deployment {
@@ -723,8 +735,8 @@ body:has(.db-home) .header {
   .db-engine-stack code {
     display: none;
   }
-  .db-stack {
-    grid-template-columns: 180px 1fr;
+  .db-stack-logos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (max-width: 900px) {
@@ -745,15 +757,8 @@ body:has(.db-home) .header {
   .db-engine-stack code {
     display: inline;
   }
-  .db-stack {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-  .db-stack p br {
-    display: none;
-  }
   .db-stack-logos {
-    justify-content: space-between;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .db-section-heading {
     align-items: flex-start;
@@ -869,18 +874,23 @@ body:has(.db-home) .header {
   .db-blueprint-bottom .db-validation span {
     font-size: 9px;
   }
-  .db-stack-logos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
+  .db-stack {
+    padding-block: 28px 35px;
   }
-  .db-stack-logos > div {
-    font-size: 15px;
-    gap: 7px;
+  .db-stack h2 {
+    margin-bottom: 24px;
+  }
+  .db-stack-logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+  .db-stack-logos li {
+    gap: 6px;
+    font-size: 11px;
   }
   .db-stack-logos img {
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
   }
   .db-cap-main-copy,
   .db-cap-list {
@@ -906,8 +916,13 @@ body:has(.db-home) .header {
   }
 }
 
+@media (max-width: 360px) {
+  .db-stack-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* The connector assets are monochrome; invert them on dark backgrounds. */
-.db-stack-logos img,
 .db-connector-top img {
   filter: invert(1);
   opacity: 0.88;
