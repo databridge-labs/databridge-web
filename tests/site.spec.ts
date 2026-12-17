@@ -18,11 +18,12 @@ test("homepage navigation and example tabs", async ({ page }) => {
   });
   await expect(ecosystem.getByRole("listitem")).toHaveCount(23);
   await expect(
-    ecosystem.getByRole("listitem").filter({ hasText: "Microsoft Fabric" }),
+    ecosystem.getByRole("img", { name: "Microsoft Fabric" }),
   ).toBeVisible();
   await expect(
-    ecosystem.getByRole("listitem").filter({ hasText: "Apache Parquet" }),
+    ecosystem.getByRole("img", { name: "Apache Parquet" }),
   ).toBeVisible();
+  await expect(ecosystem.locator(".db-stack-row")).toHaveCount(2);
   await ecosystem.getByRole("button", { name: "Pause logo animation" }).click();
   await expect(
     ecosystem.getByRole("button", { name: "Resume logo animation" }),

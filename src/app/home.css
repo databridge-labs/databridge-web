@@ -309,83 +309,101 @@ body:has(.db-home) .header {
   text-underline-offset: 2px;
 }
 .db-stack {
-  border-top: 1px solid #4a4e58;
-  padding-block: 32px 38px;
-}
-.db-stack-heading {
   position: relative;
-  padding-inline: 36px;
-  margin-bottom: 25px;
+  padding-block: 22px 42px;
 }
 .db-stack h2 {
-  color: #b7bcc5;
-  font-size: clamp(17px, 1.65vw, 21px);
+  color: #a1a1a1;
+  font-size: clamp(14px, 1.4vw, 17px);
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   text-align: center;
-}
-.db-stack-toggle {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #414141;
-  border-radius: 5px;
-  color: #d3d8e1;
-  background: transparent;
-}
-.db-stack-toggle:hover {
-  background: #282828;
+  margin-bottom: 23px;
 }
 .db-stack-marquee {
-  overflow: hidden;
+  --db-stack-fade: 32px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 24px,
-    black calc(100% - 24px),
+    black var(--db-stack-fade),
+    black calc(100% - var(--db-stack-fade)),
     transparent
   );
+}
+.db-stack-row {
+  overflow: hidden;
+  min-width: 0;
 }
 .db-stack-track {
   display: flex;
   width: max-content;
-  animation: db-ecosystem-scroll 70s linear infinite;
+  animation: db-ecosystem-scroll 48s linear infinite;
+}
+.db-stack-row:nth-child(2) .db-stack-track {
+  animation-duration: 44s;
+  animation-delay: -8s;
 }
 .db-stack-logos {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 40px;
-  padding: 5px 40px 5px 0;
+  justify-content: space-between;
+  min-width: min(1260px, calc(100vw - 36px));
+  gap: 34px;
+  padding: 6px 34px 6px 0;
   margin: 0;
   list-style: none;
 }
 .db-stack-logos li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #d3d8e1;
-  font-size: 16px;
+  justify-content: center;
+  min-width: 105px;
+  gap: 8px;
+  color: #c4c4c4;
+  font-size: 15px;
   font-weight: 550;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 .db-stack-logos img {
-  width: 32px;
-  height: 32px;
+  width: 27px;
+  height: 27px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: grayscale(1) brightness(1.1);
+  filter: grayscale(1) brightness(1.05);
+  opacity: 0.85;
 }
-.db-stack-marquee:hover .db-stack-track,
-.db-stack-marquee:focus .db-stack-track,
+.db-stack-toggle {
+  position: absolute;
+  bottom: 6px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: #868686;
+  background: transparent;
+}
+.db-stack-toggle:hover,
+.db-stack-toggle:focus-visible {
+  color: #fafafa;
+}
+.db-stack-marquee:focus-within .db-stack-track,
 .db-stack-marquee[data-paused="true"] .db-stack-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .db-stack-marquee:hover .db-stack-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes db-ecosystem-scroll {
   to {
@@ -397,10 +415,13 @@ body:has(.db-home) .header {
     display: none;
   }
   .db-stack-marquee {
-    overflow-x: auto;
     mask-image: none;
   }
-  .db-stack-track {
+  .db-stack-row {
+    overflow-x: auto;
+  }
+  .db-stack-track,
+  .db-stack-row:nth-child(2) .db-stack-track {
     animation: none;
   }
   .db-stack-logos[aria-hidden="true"] {
@@ -928,22 +949,32 @@ body:has(.db-home) .header {
     font-size: 9px;
   }
   .db-stack {
-    padding-block: 28px 35px;
+    padding-block: 12px 40px;
   }
-  .db-stack-heading {
-    margin-bottom: 22px;
+  .db-stack h2 {
+    margin-bottom: 19px;
+  }
+  .db-stack-marquee {
+    --db-stack-fade: 14px;
+    gap: 9px;
   }
   .db-stack-logos {
-    gap: 28px;
-    padding-right: 28px;
+    gap: 19px;
+    padding-right: 19px;
   }
   .db-stack-logos li {
-    gap: 8px;
-    font-size: 14px;
+    min-width: 76px;
+    gap: 6px;
+    font-size: 12px;
   }
   .db-stack-logos img {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
+  }
+  .db-stack-toggle {
+    width: 32px;
+    height: 32px;
+    bottom: 4px;
   }
   .db-cap-main-copy,
   .db-cap-list {
