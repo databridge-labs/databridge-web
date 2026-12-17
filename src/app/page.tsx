@@ -17,8 +17,6 @@ import {
   Files,
   Plug,
   Warehouse,
-  Download,
-  Upload,
 } from "lucide-react";
 import { DeveloperTabs } from "@/components/code";
 import { EcosystemMarquee } from "@/components/ecosystem-marquee";
@@ -30,89 +28,68 @@ import "./home.css";
 export const metadata = { alternates: { canonical: origin } };
 
 function PipelineVisual() {
+  const sources = [
+    { label: "Databases", icon: Database },
+    { label: "Files", icon: Files },
+    { label: "APIs", icon: Plug },
+  ];
+  const destinations = [
+    { label: "Databases", icon: Database },
+    { label: "Warehouses", icon: Warehouse },
+    { label: "Files", icon: Files },
+  ];
+
   return (
     <figure
-      className="db-blueprint"
+      className="db-network"
       aria-label="DataBridge connector vision: multiple source categories, one execution engine, and multiple destination categories."
     >
-      <div className="db-blueprint-top">
-        <span>
-          <i /> Pipeline architecture
-        </span>
-        <code>pipeline.yaml</code>
-      </div>
-      <div className="db-flow-lanes">
+      <div className="db-network-labels">
         <span>Sources</span>
         <span>Execution engine</span>
         <span>Destinations</span>
       </div>
-      <div className="db-flow">
-        <div className="db-flow-endpoint">
-          <div className="db-endpoint-icon">
-            <Database size={22} strokeWidth={1.6} />
-            <span>Databases</span>
-          </div>
-          <div className="db-endpoint-icon">
-            <Files size={22} strokeWidth={1.6} />
-            <span>Files</span>
-          </div>
-          <div className="db-endpoint-icon">
-            <Plug size={22} strokeWidth={1.6} />
-            <span>APIs</span>
-          </div>
+      <div className="db-network-flow">
+        <div className="db-network-bank">
+          {sources.map(({ label, icon: Icon }) => (
+            <div className="db-network-node" key={label}>
+              <Icon size={21} strokeWidth={1.6} />
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
-        <div className="db-flow-wire">
-          <i />
+        <div className="db-network-rail" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
-        <div className="db-engine">
-          <div className="db-engine-head">
-            <Image src="/brand/logo.png" alt="" width={29} height={29} />
+        <div className="db-network-core">
+          <div className="db-network-mark">
+            <Image src="/brand/logo.png" alt="" width={70} height={70} />
             <strong>DataBridge</strong>
           </div>
-          <div className="db-engine-stack">
-            <div>
-              <span>
-                <Download size={16} /> Extract
-              </span>
-            </div>
-            <div>
-              <span>
-                <Braces size={16} /> Transform
-              </span>
-            </div>
-            <div>
-              <span>
-                <ShieldCheck size={16} /> Validate
-              </span>
-            </div>
-            <div>
-              <span>
-                <Upload size={16} /> Deliver
-              </span>
-            </div>
-          </div>
-          <div className="db-engine-foot">
-            <i /> Arrow record batches
-          </div>
         </div>
-        <div className="db-flow-wire">
-          <i />
+        <div className="db-network-rail db-network-rail-out" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
-        <div className="db-flow-endpoint">
-          <div className="db-endpoint-icon">
-            <Database size={22} strokeWidth={1.6} />
-            <span>Databases</span>
-          </div>
-          <div className="db-endpoint-icon">
-            <Warehouse size={22} strokeWidth={1.6} />
-            <span>Warehouses</span>
-          </div>
-          <div className="db-endpoint-icon">
-            <Files size={22} strokeWidth={1.6} />
-            <span>Files</span>
-          </div>
+        <div className="db-network-bank">
+          {destinations.map(({ label, icon: Icon }) => (
+            <div className="db-network-node" key={label}>
+              <Icon size={21} strokeWidth={1.6} />
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
       </div>
+      <div className="db-network-stages">
+        <span>Extract</span>
+        <span>Transform</span>
+        <span>Validate</span>
+        <span>Deliver</span>
+      </div>
+      <div className="db-network-format">Apache Arrow record batches</div>
       <figcaption>
         Connector vision ·{" "}
         <Link href="/integrations">Available integrations</Link>

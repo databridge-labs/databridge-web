@@ -10,6 +10,9 @@ test("homepage navigation and example tabs", async ({ page }) => {
   await expect(diagram.getByText("Databases", { exact: true })).toHaveCount(2);
   await expect(diagram.getByText("APIs", { exact: true })).toBeVisible();
   await expect(diagram.getByText("Warehouses", { exact: true })).toBeVisible();
+  for (const stage of ["Extract", "Transform", "Validate", "Deliver"]) {
+    await expect(diagram.getByText(stage, { exact: true })).toBeVisible();
+  }
   await expect(
     diagram.getByRole("link", { name: "Available integrations" }),
   ).toHaveAttribute("href", "/integrations");
