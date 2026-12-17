@@ -147,28 +147,28 @@ body:has(.db-home) .header {
 }
 .db-flow-endpoint {
   align-self: center;
-  text-align: center;
   display: grid;
-  justify-items: center;
-  gap: 5px;
+  gap: 7px;
+  min-width: 0;
 }
 .db-endpoint-icon {
-  width: 70px;
-  height: 70px;
+  min-height: 59px;
+  padding: 6px 2px;
   background: #192b48;
   border: 1px solid #426596;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   color: #8dbdff;
 }
-.db-flow-endpoint strong {
-  font-size: 15px;
-  font-weight: 600;
-}
-.db-flow-endpoint small {
+.db-endpoint-icon span {
+  color: #dce9ff;
   font-size: 11px;
-  color: #a1b7d6;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .db-flow-wire {
   position: relative;
@@ -302,6 +302,11 @@ body:has(.db-home) .header {
   right: 0;
   color: #a1b2c8;
   font-size: 11px;
+}
+.db-blueprint figcaption a {
+  color: #9dc5ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .db-stack {
   display: grid;
@@ -718,10 +723,6 @@ body:has(.db-home) .header {
   .db-engine-stack code {
     display: none;
   }
-  .db-endpoint-icon {
-    width: 58px;
-    height: 58px;
-  }
   .db-stack {
     grid-template-columns: 180px 1fr;
   }
@@ -843,18 +844,15 @@ body:has(.db-home) .header {
     gap: 3px;
   }
   .db-endpoint-icon {
-    width: 45px;
-    height: 45px;
+    min-height: 48px;
+    padding: 5px 1px;
+    gap: 3px;
   }
-  .db-endpoint-icon img,
   .db-endpoint-icon svg {
-    width: 27px;
-    height: 27px;
+    width: 17px;
+    height: 17px;
   }
-  .db-flow-endpoint strong {
-    font-size: 12px;
-  }
-  .db-flow-endpoint small {
+  .db-endpoint-icon span {
     font-size: 9px;
   }
   .db-blueprint-bottom {
@@ -910,7 +908,6 @@ body:has(.db-home) .header {
 
 /* The connector assets are monochrome; invert them on dark backgrounds. */
 .db-stack-logos img,
-.db-flow-endpoint img,
 .db-connector-top img {
   filter: invert(1);
   opacity: 0.88;

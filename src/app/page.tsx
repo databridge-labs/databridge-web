@@ -13,6 +13,12 @@ import {
   Braces,
   Container,
   ArrowRight,
+  Database,
+  Files,
+  Plug,
+  Warehouse,
+  Download,
+  Upload,
 } from "lucide-react";
 import { DeveloperTabs } from "@/components/code";
 import { demo, integrations, repo, origin } from "@/lib/product";
@@ -26,31 +32,33 @@ function PipelineVisual() {
   return (
     <figure
       className="db-blueprint"
-      aria-label="Example pipeline from a SQLite database through DataBridge to a CSV file."
+      aria-label="DataBridge connector vision: multiple source categories, one execution engine, and multiple destination categories."
     >
       <div className="db-blueprint-top">
         <span>
           <i /> Pipeline architecture
         </span>
-        <code>customers.yaml</code>
+        <code>pipeline.yaml</code>
       </div>
       <div className="db-flow-lanes">
-        <span>Source</span>
+        <span>Sources</span>
         <span>Execution engine</span>
-        <span>Destination</span>
+        <span>Destinations</span>
       </div>
       <div className="db-flow">
         <div className="db-flow-endpoint">
           <div className="db-endpoint-icon">
-            <Image
-              src="/integrations/sqlite.svg"
-              width={38}
-              height={38}
-              alt=""
-            />
+            <Database size={22} strokeWidth={1.6} />
+            <span>Databases</span>
           </div>
-          <strong>SQLite</strong>
-          <small>SQL query</small>
+          <div className="db-endpoint-icon">
+            <Files size={22} strokeWidth={1.6} />
+            <span>Files</span>
+          </div>
+          <div className="db-endpoint-icon">
+            <Plug size={22} strokeWidth={1.6} />
+            <span>APIs</span>
+          </div>
         </div>
         <div className="db-flow-wire">
           <i />
@@ -63,15 +71,23 @@ function PipelineVisual() {
           <div className="db-engine-stack">
             <div>
               <span>
+                <Download size={16} /> Extract
+              </span>
+            </div>
+            <div>
+              <span>
                 <Braces size={16} /> Transform
               </span>
-              <code>rename</code>
             </div>
             <div>
               <span>
                 <ShieldCheck size={16} /> Validate
               </span>
-              <code>required</code>
+            </div>
+            <div>
+              <span>
+                <Upload size={16} /> Deliver
+              </span>
             </div>
           </div>
           <div className="db-engine-foot">
@@ -83,10 +99,17 @@ function PipelineVisual() {
         </div>
         <div className="db-flow-endpoint">
           <div className="db-endpoint-icon">
-            <FileSpreadsheet size={37} strokeWidth={1.5} />
+            <Database size={22} strokeWidth={1.6} />
+            <span>Databases</span>
           </div>
-          <strong>CSV</strong>
-          <small>File output</small>
+          <div className="db-endpoint-icon">
+            <Warehouse size={22} strokeWidth={1.6} />
+            <span>Warehouses</span>
+          </div>
+          <div className="db-endpoint-icon">
+            <Files size={22} strokeWidth={1.6} />
+            <span>Files</span>
+          </div>
         </div>
       </div>
       <div className="db-blueprint-bottom">
@@ -116,7 +139,10 @@ function PipelineVisual() {
           <span>Required columns checked before write</span>
         </div>
       </div>
-      <figcaption>Illustrative pipeline · SQLite to CSV</figcaption>
+      <figcaption>
+        Connector vision ·{" "}
+        <Link href="/integrations">Available integrations</Link>
+      </figcaption>
     </figure>
   );
 }

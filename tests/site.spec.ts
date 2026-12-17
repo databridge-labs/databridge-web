@@ -4,6 +4,15 @@ test("homepage navigation and example tabs", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Built as code.",
   );
+  const diagram = page.getByRole("figure", {
+    name: /DataBridge connector vision/,
+  });
+  await expect(diagram.getByText("Databases", { exact: true })).toHaveCount(2);
+  await expect(diagram.getByText("APIs", { exact: true })).toBeVisible();
+  await expect(diagram.getByText("Warehouses", { exact: true })).toBeVisible();
+  await expect(
+    diagram.getByRole("link", { name: "Available integrations" }),
+  ).toHaveAttribute("href", "/integrations");
   await page.getByRole("button", { name: "Product", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "Engine", exact: true }).first(),
